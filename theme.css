@@ -1,0 +1,53 @@
+/* Dark mode. The pages use inline styles, so these rules match on them and override with !important.
+   Light mode is untouched: everything here only applies under html.dark. */
+
+/* Theme toggle button (both modes) */
+.theme-toggle svg{display:block;width:20px;height:20px}
+.theme-toggle .icon-sun{display:none}
+html.dark .theme-toggle .icon-sun{display:block}
+html.dark .theme-toggle .icon-moon{display:none}
+.theme-toggle:focus-visible{outline:2px solid #8a8a8a;outline-offset:3px}
+
+html.dark{color-scheme:dark}
+
+/* Radial reveal (driven from theme.js via the View Transitions API) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* Going back to light, the dark layer sits on top and shrinks into the button */
+html.theme-to-light::view-transition-old(root){z-index:2}
+
+/* Text */
+html.dark [style*="color: #000000"]{color:#f2f2f2 !important}
+html.dark [style*="color: #6b6b6b"]{color:#a3a3a3 !important}
+html.dark a{color:#a3a3a3}
+html.dark a:hover{color:#ffffff}
+html.dark a.card,html.dark a.card:hover,html.dark a.logo{color:inherit}
+
+/* Surfaces */
+html.dark [style*="background: #ffffff"]{background:#141414 !important}
+html.dark [style*="background: #f4f4f4"]{background:#222222 !important}
+html.dark [style*="background: #e6e6e6"]{background:#262626 !important}
+html.dark [style*="#e6e6e6 0 14px, #dcdcdc"]{background:repeating-linear-gradient(135deg,#262626 0 14px,#303030 14px 16px) !important}
+html.dark [style*="#f0f0f0 0 14px, #e4e4e4"]{background:repeating-linear-gradient(135deg,#222222 0 14px,#2c2c2c 14px 16px) !important}
+
+/* Black blocks (cards, callouts, timeline bars) become a raised dark surface */
+html.dark [style*="background: #000000"]{background:#262626 !important}
+/* ...except the outer frame, which stays black */
+html.dark [style*="padding: 8px; background: #000000"]{background:#000000 !important}
+/* ...and chart bars, which flip to light so they still read as data */
+html.dark [style*="height: 22px; background: #000000"]{background:#f2f2f2 !important}
+
+/* Lines */
+html.dark [style*="border: 1px solid #000000"]{border-color:#f2f2f2 !important}
+html.dark [style*="border-bottom: 1px solid #000000"]{border-bottom-color:#f2f2f2 !important}
+html.dark [style*="border-top: 1px solid #000000"]{border-top-color:#f2f2f2 !important}
+/* Dividers and tag outlines meet the 3:1 non-text contrast minimum (WCAG 1.4.11) */
+html.dark [style*="border-bottom: 1px solid #d6d6d6"]{border-bottom-color:#707070 !important}
+html.dark [style*="border: 1px solid #8a8a8a"]{border-color:#8a8a8a !important}
+
+/* Icons: logo and arrows */
+html.dark svg [fill="#000"]{fill:#f2f2f2}
+html.dark svg [fill="#fff"]{fill:#141414}
+html.dark svg[stroke="#000"]{stroke:#f2f2f2}
+
+/* Toggle button in dark mode: light button, dark icon */
+html.dark .theme-toggle{background:#f2f2f2 !important;color:#000000 !important}

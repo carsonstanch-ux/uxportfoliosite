@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearing up System Status Confusion — Carson Stanch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#6b6b6b;text-decoration:none}
+a:hover{color:#000}
+p{margin:0}
+@media (max-width: 760px){
+  .two{grid-template-columns:1fr !important}
+  .three{grid-template-columns:1fr !important}
+}
+.logo svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover svg:nth-child(1),.logo:focus-visible svg:nth-child(1){transform:rotate(180deg)}
+.logo:hover svg:nth-child(2),.logo:focus-visible svg:nth-child(2){transform:rotate(90deg)}
+.logo:hover svg:nth-child(3),.logo:focus-visible svg:nth-child(3){transform:rotate(-180deg)}
+.logo svg:nth-child(2){transition-delay:.05s}
+@media (prefers-reduced-motion: reduce){.logo svg{transition:none}}
+</style>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 8px; background: #000000; font-family: 'Inter', system-ui, sans-serif; color: #000000">
+<div style="background: #ffffff; border-radius: 20px; min-height: calc(100vh - 16px); box-sizing: border-box; padding: 0 24px 140px">
+
+<header class="topbar" style="position: sticky; top: 8px; z-index: 2; background: #ffffff; max-width: 1250px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 24px 0">
+<a href="index.html" class="logo" aria-label="Back to homepage" style="display: flex; gap: 5px; align-items: center">
+<svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><path d="M31 0C34.866 0 38 3.13401 38 7C38 10.5264 35.3921 13.4414 32 13.9268V22.0723C35.3922 22.5576 38 25.4736 38 29C38 32.866 34.866 36 31 36C27.8291 36 25.1517 33.8913 24.291 31H13.709C12.8483 33.8913 10.1709 36 7 36C3.13401 36 0 32.866 0 29C0 25.4736 2.6078 22.5576 6 22.0723V13.9268C2.60787 13.4414 0 10.5264 0 7C0 3.13401 3.13401 0 7 0C10.1709 0 12.8483 2.10867 13.709 5H24.291C25.1517 2.10867 27.8291 0 31 0ZM22.3887 13.6113C20.2408 11.4634 16.7592 11.4635 14.6113 13.6113C12.4634 15.7592 12.4634 19.2408 14.6113 21.3887C16.7592 23.5365 20.2408 23.5366 22.3887 21.3887L26.2783 17.5L22.3887 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="36" height="36" viewBox="42 0 36 36" aria-hidden="true"><path d="M60.4844 0C63.2458 3.4096e-05 64.844 2.31389 65.4844 5C65.9561 6.97834 67.0145 8.55093 68.29 9.70703L68.5117 9.94336C69.6447 11.1138 71.1437 12.073 73 12.5156C75.6861 13.1561 78 14.7347 78 17.4961V18.4844C78 21.2458 75.6861 22.844 73 23.4844C71.0217 23.956 69.4481 25.0135 68.292 26.2891L68.293 26.29C67.0161 27.4464 65.9564 29.0201 65.4844 31C64.8439 33.6861 63.2653 36 60.5039 36H59.5156C56.7542 36 55.156 33.6861 54.5156 31C54.0436 29.0201 52.9839 27.4464 51.707 26.29C50.551 25.0147 48.9781 23.956 47 23.4844C44.3139 22.8439 42 21.2653 42 18.5039V17.5156C42 14.7542 44.3139 13.156 47 12.5156C48.9799 12.0436 50.5536 10.9839 51.71 9.70703C52.9855 8.55093 54.0439 6.97834 54.5156 5C55.1561 2.31387 56.7347 0 59.4961 0H60.4844ZM63.6094 15.5459C61.662 13.6232 58.5303 13.6232 56.583 15.5459L54 18.0967L56.5605 20.6572C58.5131 22.6097 61.6792 22.6097 63.6318 20.6572L66.1924 18.0967L63.6094 15.5459Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="38" height="36" viewBox="82 0 38 36" aria-hidden="true"><path d="M89 0C85.134 0 82 3.13401 82 7C82 10.5264 84.6079 13.4414 88 13.9268V22.0723C84.6078 22.5576 82 25.4736 82 29C82 32.866 85.134 36 89 36C92.1709 36 94.8483 33.8913 95.709 31H106.291C107.152 33.8913 109.829 36 113 36C116.866 36 120 32.866 120 29C120 25.4736 117.392 22.5576 114 22.0723V13.9268C117.392 13.4414 120 10.5264 120 7C120 3.13401 116.866 0 113 0C109.829 0 107.152 2.10867 106.291 5H95.709C94.8483 2.10867 92.1709 0 89 0ZM97.6113 13.6113C99.7592 11.4634 103.241 11.4635 105.389 13.6113C107.537 15.7592 107.537 19.2408 105.389 21.3887C103.241 23.5365 99.7592 23.5366 97.6113 21.3887L93.7217 17.5L97.6113 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+</a>
+<button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: #000000; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"></path></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"></circle><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></svg>
+</button>
+</header>
+
+<main class="t-body" style="max-width: 828px; margin: 0 auto; padding-top: 60px; color: #6b6b6b">
+
+<a class="t-body" href="index.html" style="display: inline-flex; align-items: center; gap: 10px">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
+Back to Homepage
+</a>
+
+<h1 class="title t-display" style="margin: 28px 0 20px; color: #000000">Clearing up System Status Confusion</h1>
+<div role="list" aria-label="Skills showcased" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px">
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">UX Design</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Lean Research</span>
+</div>
+<p style="max-width: 720px">The data export tool is a robust tool that gives users of CDK products access to utilize their own data. Users of this tool will run exports throughout the day, of many different datasets, but they have no way of knowing the status of their exports &amp; if there are any issues in the process. This caused user frustration &amp; constant requests for status from the support team.</p>
+
+<div class="three t-body-tight" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px">
+<div><p class="t-label">Duration</p><h4 class="t-lead" style="margin: 4px 0 0; color: #000000">6 weeks</h4></div>
+<div><p class="t-label">Year</p><h4 class="t-lead" style="margin: 4px 0 0; color: #000000">2025</h4></div>
+</div>
+
+<img src="images/system-status-hero-mockup.jpg" alt="The new Enterprise Health page on a laptop, with job status donut and failed jobs bar chart. Three features pop out beside it: the overall job status donut, the infrastructure status bar showing 1 incident and 1 outage, and the jobs table with failed jobs marked in red" style="display: block; margin-top: 84px; width: 100%; height: auto; aspect-ratio: 1656 / 894">
+
+<h2 class="t-h2" style="margin: 36px 0 32px; color: #000000">Project Summary</h2>
+<div class="two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div>
+<h3 class="t-h4" style="margin: 0 0 12px; color: #000000">The Problem</h3>
+<p>The data export tool is a robust tool that gives users of CDK products access to utilize their own data. Users of this tool will run exports throughout the day, of many different datasets, but they have no way of knowing the status of their exports &amp; if there are any issues in the process. This caused user frustration &amp; constant requests for status from the support team.</p>
+</div>
+<div>
+<h3 class="t-h4" style="margin: 0 0 12px; color: #000000">The Method</h3>
+<p>My approach to this problem was to first do some research &amp; then use my findings to inform my solution. Because I was new to the team &amp; still building relationships - the team was uncomfortable with me interviewing the end user, so I had to get creative &amp; adapt. I interviewed our support team to get an overview of the current state of the Data Export Tool &amp; how our customers view the product. The support team previously did not give much input into product initiatives, so I made it my priority to bring them in to the design process. I uncovered the user needs via their feedback.</p>
+</div>
+</div>
+
+<h3 class="t-h4" style="margin: 48px 0 12px; color: #000000">Solution</h3>
+<p>I created a full picture for our users of the data export tool where previously they had nothing - what's going on in the recent past, present, future. Now, users can better prepare for their exports - see the current state, and if any exports had errors in the past.</p>
+
+<div class="two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; align-items: start">
+<figure style="margin: 0">
+<figcaption class="t-lead" style="text-align: center; color: #000000; margin-bottom: 10px">Before</figcaption>
+<img src="images/system-status-before.png" alt="Before: the Data Jobs table, a list of export jobs with schedule toggles, last upload time and a status column" style="display: block; width: 100%; height: auto; aspect-ratio: 954 / 598; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+</figure>
+<figure style="margin: 0">
+<figcaption class="t-lead" style="text-align: center; color: #000000; margin-bottom: 10px">After</figcaption>
+<img src="images/system-status-after.png" alt="After: the Enterprise Health page, with infrastructure status, an overall job status donut chart, a job errors line chart and a jobs table with checkpoints and error categories" style="display: block; width: 100%; height: auto; aspect-ratio: 880 / 778; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+</figure>
+</div>
+
+<h2 class="t-h2" style="margin: 48px 0 20px; color: #000000">My Process</h2>
+<p>Want to know more about how I think? Read on!</p>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Carving out some Research</h3>
+<p>When I started on this product - I was asked to design only based on what my product team had already decided was the solution: a table to show errors in exports so that customers stop complaining. I felt this solution didn't get to the root of the problem and asked to do some research with users. This idea was shut down by product &amp; eng - as they felt it could impact current contracts &amp; take too much time. They felt I should simply start designing what they asked. I was able to convince them to give me 1 week to do some quick research. Since I could not access end users, I went with the next best option: our support team. I created a short mod guide &amp; was able to quickly begin the research process.</p>
+
+<h3 class="t-h4" style="margin: 48px 0 12px; color: #000000">Moderator's Guide</h3>
+<div style="border: 1px solid #000000; padding: 34px 32px">
+<p>What kind of metrics would be helpful to give the user the confidence their exports are running smoothly?</p>
+<p>What metrics would show them areas to pay attention to?</p>
+<p>What is the most important information the user wants to see on their exports?</p>
+<p>What is the next step after a user identifies an issue?</p>
+<p>What are the most common support items you address?</p>
+<p>What do you think is lacking in comparison to the legacy system?</p>
+<p>How are notifications given to the user?</p>
+<p>If you had a magic wand, what would you change about DET right now?</p>
+<p>What are examples of the backend errors we can track over time?</p>
+<p>Is this enough information in the current system? What would you do next with this information?</p>
+</div>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Step 1: Coding the Interviews</h3>
+<p>I mapped out all the user needs/wants/wishlist/issues from my interviews &amp; began to notice patterns.</p>
+
+<div class="three t-body-tight t-tight" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">Overall job status (success, fail, in progress)</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">Error types</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Queue the front of the line, what's upcoming</p></div>
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 24px"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">backend loads &amp; errors on the backend</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Last month - slowest jobs / fastest jobs</p></div>
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 24px"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">job blockages</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">checklist along the path/pipeline of statuses</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">backend infrastructure health</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Outage statuses &amp; overall connections</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 24px"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">what is next</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">Largest Jobs</p></div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: center; margin: 32px 0">
+<svg width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v30M3 21l11 11 11-11"></path></svg>
+</div>
+
+<div style="border: 1px solid #000000; padding: 24px 24px 24px">
+<h3 class="t-h4" style="margin: 0 0 32px; color: #000000">Step 2: Affinity Mapping</h3>
+<div class="three t-body-tight t-tight" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="t-lead t-tight" style="background: #000000; color: #ffffff; border-radius: 8px; padding: 14px 16px 14px; min-height: 138px; box-sizing: border-box"><p>Past</p><p style="margin-top: 24px">Visibility of the recent datasets. Are <b>there areas of concern</b>? Consistent errors?</p></div>
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 22px"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">job blockages</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Last month - slowest jobs / fastest jobs</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">Error types</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">Largest Jobs</p></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="t-lead t-tight" style="background: #000000; color: #ffffff; border-radius: 8px; padding: 14px 16px; min-height: 138px; box-sizing: border-box"><p>Present</p><p style="margin-top: 24px">What's going on <b>right now</b>? What are areas I need to ensure are running/connected?</p></div>
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 22px"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">Overall job status (success, fail, in progress)</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Outage statuses &amp; overall connections</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">backend infrastructure health</p></div>
+<div style="background: #b3f2ec; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Need</p><p class="t-lead t-tight" style="margin-top: 8px">backend loads &amp; errors on the backend</p></div>
+<div style="background: #fde39d; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Want</p><p class="t-lead t-tight" style="margin-top: 8px">checklist along the path/pipeline of statuses</p></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="t-lead t-tight" style="background: #000000; color: #ffffff; border-radius: 8px; padding: 14px 16px; min-height: 138px; box-sizing: border-box"><p>Future</p><p style="margin-top: 24px">What is <b>coming up</b>? Are my jobs going through as I expect them?</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333; margin-top: 22px"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">Queue the front of the line, what's upcoming</p></div>
+<div style="background: #b2f0bf; border-radius: 8px; padding: 14px 16px; color: #333333"><p class="t-label t-tight">Wishlist</p><p class="t-lead t-tight" style="margin-top: 8px">what is next</p></div>
+</div>
+
+</div>
+</div>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Solution: a new set of pages</h3>
+<p>A series of pages that give users an overview of the past, present, &amp; future of their dataset exports.</p>
+<p style="margin-top: 30px">- Dashboard of recent history: to see trends &amp; overview of successful/errors exports</p>
+<p>- Outage Status Indicators: overview of connection statuses so a user can see</p>
+<p>- Dataset Queue: a view of the many different queues so a user can know what datasets to expect when</p>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Ideation &amp; Review with the Team</h3>
+<p>I reviewed within the team 3 times and each time I learned more about the core needs of the user. I refined my design and eventually reached high fidelity.</p>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Surprising Revelations</h3>
+<p>During my reviews with product &amp; the support team I learned parts of my designs were too general &amp; I should focus on giving the user actionable information that they can either solve themselves, note, or give to support so that they can fix any issues quicker. With that, I added a checkpoint drill down, refined the groupings of error types, and focused on creating a hierarchy of the page.</p>
+
+<h3 class="t-h4" style="margin: 36px 0 12px; color: #000000">Conclusion &amp; Final Designs</h3>
+<p>During my reviews with product &amp; the support team I learned parts of my designs were too general &amp; I should focus on giving the user actionable information that they can either solve themselves, note, or give to support so that they can fix any issues quicker. With that, I added a checkpoint drill down, refined the groupings of error types, and focused on creating a hierarchy of the page.</p>
+
+<div style="width: min(1250px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%)">
+<h4 class="t-h3" style="margin: 56px 0 0; padding-bottom: 12px; border-bottom: 1px solid #000000; color: #000000">Job Health Dashboard</h4>
+<div class="two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; align-items: start">
+<figure style="margin: 0">
+<figcaption class="t-lead" style="margin-bottom: 14px; color: #000000">Enterprise Health – Line Chart</figcaption>
+<img src="images/job-health-line-chart.png" alt="Enterprise Health page with the job errors shown as a line chart, beside the overall job status donut and above the jobs table" style="display: block; width: 100%; height: auto; aspect-ratio: 813 / 806; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+</figure>
+<figure style="margin: 0">
+<figcaption class="t-lead" style="margin-bottom: 14px; color: #000000">Enterprise Health – Bar Chart</figcaption>
+<img src="images/job-health-bar-chart.png" alt="Enterprise Health page with failed jobs shown as a bar chart by error type, beside the overall job status donut and above the jobs table" style="display: block; width: 100%; height: auto; aspect-ratio: 812 / 806; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+</figure>
+</div>
+
+<h4 class="t-h3" style="margin: 64px 0 0; padding-bottom: 12px; border-bottom: 1px solid #000000; color: #000000">Job Queue</h4>
+<div class="two" style="display: grid; grid-template-columns: 1.31fr 1.52fr; gap: 32px; margin-top: 28px; align-items: end">
+<figure style="margin: 0">
+<figcaption style="margin-bottom: 14px"><span class="t-lead" style="display: block; color: #000000">Job Queue – Initial Load</span><span class="t-body-tight" style="display: block; margin-top: 6px; color: #6b6b6b">On load of the page, the CNumber menu should be open to show all the queues for each CNumber.</span></figcaption>
+<img src="images/job-queue-initial-load.png" alt="Job Queue on first load, with each CNumber expanded to list its job queues, executing job, checkpoint and next job" style="display: block; width: 100%; height: auto; aspect-ratio: 813 / 619; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+</figure>
+<figure style="margin: 0">
+<figcaption class="t-lead" style="margin-bottom: 14px; color: #000000">Job Queue – Open Queue</figcaption>
+<img src="images/job-queue-open-queue.png" alt="Job Queue with one queue opened, listing each queued job's position, created time, query type, status, checkpoint and timings" style="display: block; width: 100%; height: auto; aspect-ratio: 941 / 619">
+</figure>
+</div>
+</div>
+
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Fixed viewport frame: an 8px black border with 20px rounded inner corners that stays put while the page scrolls.
+   It sits on top of the page and ignores clicks, so content scrolls underneath it. */
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  /* The 8px border is drawn by the ::before shadow below, not a CSS border: borders get rounded
+     to whole screen pixels (7.83px at some zoom levels), which left a 1px step against the top bar. */
+}
+/* "Projects" scroll button on the homepage */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 20px;
+  border: 1px solid #000000;
+  border-radius: 999px;
+  color: #000000;
+  background: transparent;
+  transition: background-color .2s ease, color .2s ease;
+  animation: cue-in .6s ease-out .4s both;
+}
+.scroll-cue svg { width: 16px; height: 16px; animation: cue-bob 1.8s ease-in-out 1.2s infinite; }
+.scroll-cue:hover, .scroll-cue:focus-visible { background: #000000; color: #ffffff; }
+.scroll-cue:focus-visible { outline: 2px solid #8a8a8a; outline-offset: 3px; }
+html.dark .scroll-cue { border-color: #f2f2f2; color: #f2f2f2; }
+html.dark .scroll-cue:hover, html.dark .scroll-cue:focus-visible { background: #f2f2f2; color: #000000; }
+
+@keyframes cue-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+.scroll-cue:hover svg { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue svg { animation: none; }
+}
+
+/* Logo intro: a staggered full turn on the first page load of a visit (site.js adds html.logo-intro).
+   The marks only match themselves after a full 360deg, so the spin ends where it started,
+   and with no fill-forwards the hover spin keeps working afterwards.
+   overflow: visible stops the corners being clipped mid-turn. */
+.logo svg { overflow: visible; }
+html.logo-intro .logo svg { animation: logo-intro 1.1s cubic-bezier(.34, 1.56, .64, 1) .5s backwards; }
+html.logo-intro .logo svg:nth-child(2) { animation-delay: .6s; }
+html.logo-intro .logo svg:nth-child(3) { animation-delay: .7s; }
+@keyframes logo-intro { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html.logo-intro .logo svg { animation: none; } }
+
+/* Top bar: 92px tall at the top of the page, shrinks to 68px once you scroll (site.js adds html.scrolled) */
+.topbar { transition: padding .25s ease; }
+/* Fills the sliver between the frame and the bar, which can open up at some screen zoom levels,
+   so nothing scrolling underneath shows through. The fill sits under the frame, so it is never seen. */
+.topbar { box-shadow: 0 -12px 0 #ffffff; }
+html.dark .topbar { box-shadow: 0 -12px 0 #141414; }
+html.scrolled .topbar { padding-top: 12px !important; padding-bottom: 12px !important; }
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
+
+/* Lands the projects 24px below the shrunk top bar (8px frame + 68px bar + 24px) */
+#projects, #resume { scroll-margin-top: 100px; }
+
+/* Draws the frame: a rounded box 8px in from each edge whose shadow paints black everywhere outside it,
+   giving the 8px border and the rounded inner corners in one piece */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px;
+  box-shadow: 0 0 0 28px #000000;
+}

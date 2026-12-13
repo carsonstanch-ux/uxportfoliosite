@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carson Stanch — Portfolio</title>
+<meta name="claude:search" content="A UX designer's portfolio website with a homepage of project cards and two case study pages. Visitors browse projects and read case studies on clearing up system status confusion in a data export tool and on a diary study of accounting report habits. Black-framed white layout in Inter, like a personal design portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+/* Project rows: text on the left, framed image on the right */
+/* Line above the first project: 2px, running the full width of the window (the shadow stretches it sideways without causing a scrollbar) */
+.projects::before,.projects::after{content:"";display:block;height:2px;background:#e0e0e0;box-shadow:0 0 0 100vmax #e0e0e0;clip-path:inset(0 -100vmax)}
+.projects .card:last-of-type{border-bottom:0}
+.card{display:grid;grid-template-columns:1fr 2fr;border-bottom:1px solid #e0e0e0}
+.card-text{padding:40px 40px 40px 24px;display:flex;flex-direction:column;justify-content:center}
+.card-media{margin:6px 0 6px 6px;border-radius:6px;overflow:hidden;display:flex}
+.card-shot{position:relative;width:100%;aspect-ratio:1656/894;overflow:hidden}
+.card-img{transition:transform .4s ease}
+.card:hover .card-img,.card:focus-visible .card-img{transform:scale(1.04)}
+.card:focus-visible{outline:2px solid #8a8a8a;outline-offset:4px}
+html.dark .card{border-color:#3a3a3a}
+html.dark .projects::before,html.dark .projects::after{background:#3a3a3a;box-shadow:0 0 0 100vmax #3a3a3a}
+@media (prefers-reduced-motion: reduce){.card-img{transition:none}}
+.venture:hover{background:#ededed}
+/* Resume: label on the left, entries on the right, jobs open and close */
+.cv-link:hover{text-decoration:underline}
+.cv-group{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #e0e0e0;margin-top:40px}
+.cv-group + .cv-group{margin-top:0}
+.cv-last{border-bottom:1px solid #e0e0e0}
+.cv-label{margin:0;padding:24px 40px 24px 24px}
+.cv-item{padding:24px 0}
+.cv-who{display:flex;align-items:center;gap:16px}
+.logo-tile{flex:none;width:44px;height:44px;box-sizing:border-box;border:1px solid #e0e0e0;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo-tile img{width:100%;height:100%;object-fit:contain;padding:5px;box-sizing:border-box}
+html.dark .logo-tile{border-color:#3a3a3a}
+.logo-mono{font-size:11px;font-weight:600;letter-spacing:.02em;color:#1a1a1a;line-height:1}
+.cv-item + .cv-item{border-top:1px solid #e0e0e0}
+.job + .job{border-top:1px solid #e0e0e0}
+.job summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer}
+.job summary::-webkit-details-marker{display:none}
+.job summary:focus-visible{outline:2px solid #8a8a8a;outline-offset:4px;border-radius:4px}
+.job-chev{flex:none;width:36px;height:36px;border:1px solid #8a8a8a;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#000;transition:transform .3s ease,background .2s ease,color .2s ease}
+.job-chev svg{width:16px;height:16px}
+.job[open] .job-chev{transform:rotate(180deg)}
+.job summary:hover .job-chev{background:#000;color:#fff}
+.job-body{margin:0;padding:0 60px 28px 0;max-width:640px}
+.job[open] .job-body{animation:job-in .3s ease}
+@keyframes job-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html.dark .cv-group,html.dark .cv-last,html.dark .cv-item + .cv-item,html.dark .job + .job{border-color:#3a3a3a}
+html.dark .job-chev{color:#f2f2f2}
+html.dark .job summary:hover .job-chev{background:#f2f2f2;color:#000}
+@media (prefers-reduced-motion: reduce){.job-chev{transition:none}.job[open] .job-body{animation:none}}
+@media (max-width: 760px){
+  .card{grid-template-columns:1fr}
+  .card-text{padding:28px 4px 20px}
+  .card-media{margin:0 0 28px}
+  .cv-group{grid-template-columns:1fr}
+  .cv-label{padding:24px 0 0}
+  .job-body{padding-right:0}
+}
+.logo svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover svg:nth-child(1),.logo:focus-visible svg:nth-child(1){transform:rotate(180deg)}
+.logo:hover svg:nth-child(2),.logo:focus-visible svg:nth-child(2){transform:rotate(90deg)}
+.logo:hover svg:nth-child(3),.logo:focus-visible svg:nth-child(3){transform:rotate(-180deg)}
+.logo svg:nth-child(2){transition-delay:.05s}
+@media (prefers-reduced-motion: reduce){.logo svg{transition:none}}
+/* Goldfinch speech bubble: pops up under the logo when it's clicked (homepage only) */
+.bird-bubble{position:absolute;z-index:3;left:138px;top:calc(50% - 22px);width:fit-content;max-width:min(360px,calc(100vw - 186px));box-sizing:border-box;margin:0;padding:10px 20px;border:1px solid #000;border-radius:24px;background:#fff;color:#000;transform-origin:0 22px;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1),visibility 0s .35s;pointer-events:none}
+.bird-bubble b{color:#000}
+.bird-desc{display:block;margin-top:2px;font-size:12px;line-height:1.45;text-wrap:balance}
+.bird-bubble::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;background:inherit;border-left:1px solid #000;border-bottom:1px solid #000;border-bottom-left-radius:3px;transform:rotate(45deg)}
+.bird-bubble.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1),visibility 0s}
+html.dark .bird-bubble{background:#141414;color:#f2f2f2;border-color:#f2f2f2}
+html.dark .bird-bubble::before{border-color:#f2f2f2}
+html.dark .bird-bubble b{color:#f2f2f2}
+@media (prefers-reduced-motion: reduce){.bird-bubble,.bird-bubble.show{transform:none}}
+</style>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 8px; background: #000000; font-family: 'Inter', system-ui, sans-serif; color: #000000">
+<div style="background: #ffffff; border-radius: 20px; min-height: calc(100vh - 16px); box-sizing: border-box; padding: 0 24px 96px">
+<div style="max-width: 1250px; margin: 0 auto">
+
+<header class="topbar" style="position: sticky; top: 8px; z-index: 2; background: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 24px 0">
+<p class="bird-bubble" role="status" aria-live="polite"><b class="t-label t-semibold" style="display: block">“tee-yee! tee-yee!”</b><span class="bird-desc">The call of the lesser goldfinch outside of the home of this UX designer in Austin, TX</span></p>
+<a href="index.html" class="logo" aria-label="Back to top" style="display: flex; gap: 5px; align-items: center">
+<svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><path d="M31 0C34.866 0 38 3.13401 38 7C38 10.5264 35.3921 13.4414 32 13.9268V22.0723C35.3922 22.5576 38 25.4736 38 29C38 32.866 34.866 36 31 36C27.8291 36 25.1517 33.8913 24.291 31H13.709C12.8483 33.8913 10.1709 36 7 36C3.13401 36 0 32.866 0 29C0 25.4736 2.6078 22.5576 6 22.0723V13.9268C2.60787 13.4414 0 10.5264 0 7C0 3.13401 3.13401 0 7 0C10.1709 0 12.8483 2.10867 13.709 5H24.291C25.1517 2.10867 27.8291 0 31 0ZM22.3887 13.6113C20.2408 11.4634 16.7592 11.4635 14.6113 13.6113C12.4634 15.7592 12.4634 19.2408 14.6113 21.3887C16.7592 23.5365 20.2408 23.5366 22.3887 21.3887L26.2783 17.5L22.3887 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="36" height="36" viewBox="42 0 36 36" aria-hidden="true"><path d="M60.4844 0C63.2458 3.4096e-05 64.844 2.31389 65.4844 5C65.9561 6.97834 67.0145 8.55093 68.29 9.70703L68.5117 9.94336C69.6447 11.1138 71.1437 12.073 73 12.5156C75.6861 13.1561 78 14.7347 78 17.4961V18.4844C78 21.2458 75.6861 22.844 73 23.4844C71.0217 23.956 69.4481 25.0135 68.292 26.2891L68.293 26.29C67.0161 27.4464 65.9564 29.0201 65.4844 31C64.8439 33.6861 63.2653 36 60.5039 36H59.5156C56.7542 36 55.156 33.6861 54.5156 31C54.0436 29.0201 52.9839 27.4464 51.707 26.29C50.551 25.0147 48.9781 23.956 47 23.4844C44.3139 22.8439 42 21.2653 42 18.5039V17.5156C42 14.7542 44.3139 13.156 47 12.5156C48.9799 12.0436 50.5536 10.9839 51.71 9.70703C52.9855 8.55093 54.0439 6.97834 54.5156 5C55.1561 2.31387 56.7347 0 59.4961 0H60.4844ZM63.6094 15.5459C61.662 13.6232 58.5303 13.6232 56.583 15.5459L54 18.0967L56.5605 20.6572C58.5131 22.6097 61.6792 22.6097 63.6318 20.6572L66.1924 18.0967L63.6094 15.5459Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="38" height="36" viewBox="82 0 38 36" aria-hidden="true"><path d="M89 0C85.134 0 82 3.13401 82 7C82 10.5264 84.6079 13.4414 88 13.9268V22.0723C84.6078 22.5576 82 25.4736 82 29C82 32.866 85.134 36 89 36C92.1709 36 94.8483 33.8913 95.709 31H106.291C107.152 33.8913 109.829 36 113 36C116.866 36 120 32.866 120 29C120 25.4736 117.392 22.5576 114 22.0723V13.9268C117.392 13.4414 120 10.5264 120 7C120 3.13401 116.866 0 113 0C109.829 0 107.152 2.10867 106.291 5H95.709C94.8483 2.10867 92.1709 0 89 0ZM97.6113 13.6113C99.7592 11.4634 103.241 11.4635 105.389 13.6113C107.537 15.7592 107.537 19.2408 105.389 21.3887C103.241 23.5365 99.7592 23.5366 97.6113 21.3887L93.7217 17.5L97.6113 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+</a>
+<button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: #000000; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"></path></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"></circle><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></svg>
+</button>
+</header>
+
+<section style="padding: 48px 0 56px">
+<h1 class="hero-h t-display t-regular" style="margin: 0; max-width: 820px">
+<span class="t-display" style="display: block">Carson Stanch</span>
+a UX Designer crafting seamless user experiences that deliver business impact.
+</h1>
+<p class="t-small t-tight" style="margin: 20px 0 0; color: #6b6b6b">with a little bit of delight</p>
+<div style="margin-top: 56px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
+<a href="#projects" class="scroll-cue t-small t-medium">Projects
+<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"></path></svg>
+</a>
+<a href="#resume" class="scroll-cue t-small t-medium">Resume
+<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"></path></svg>
+</a>
+</div>
+</section>
+
+<section id="projects" aria-label="Projects" class="projects">
+
+<a href="complex-vs-complicated.html" class="card">
+<div class="card-text">
+<h3 class="card-title t-h3" style="margin: 0; color: #000000">Complexity vs Complication: Accounting Reports</h3>
+<p class="t-lead" style="margin: 14px 0 0; color: #6b6b6b">Two rounds of design for a report and its side sheets</p>
+<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Research</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">UX Design</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Strategic Thinking</span>
+</div>
+</div>
+<div class="card-media" style="background: #000000">
+<div class="card-shot">
+<img class="card-img" src="images/complicated-vs-clean-hero.webp" alt="Low-fidelity wireframes side by side: a cluttered report window with tabs, nested tables and overlapping pop-ups, versus a clean report window with one table" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #eaeaea">
+</div>
+</div>
+</a>
+<a href="accounting-reports.html" class="card">
+<div class="card-text">
+<h3 class="card-title t-h3" style="margin: 0; color: #000000">Diary Study of Accounting Users</h3>
+<p class="t-lead" style="margin: 14px 0 0; color: #6b6b6b">A study to understand the monthly reporting needs of accounting controllers</p>
+<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">UX Research</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Diary Study</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Synthesis</span>
+</div>
+</div>
+<div class="card-media" style="background: #000000">
+<div class="card-shot">
+<img class="card-img" src="images/diary-synthesis-board.jpg" alt="The diary study synthesis board, with rows of color-coded sticky notes for each participant" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #ffffff">
+</div>
+</div>
+</a>
+<a href="queerbomb.html" class="card">
+<div class="card-text">
+<h3 class="card-title t-h3" style="margin: 0; color: #000000">Queerbomb</h3>
+<p class="t-lead" style="margin: 14px 0 0; color: #6b6b6b">Creating a nonprofit website in a time crunch</p>
+<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Rapid Iteration</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Prioritization</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">UX Design</span>
+</div>
+</div>
+<div class="card-media" style="background: #000000">
+<div class="card-shot">
+<img class="card-img" src="images/queerbomb-hero-mockup.jpg" alt="The new Queerbomb website on a phone, with its manifesto, Donate and Volunteer sections popping out beside it" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+</div>
+</a>
+<a href="system-status.html" class="card">
+<div class="card-text">
+<h3 class="card-title t-h3" style="margin: 0; color: #000000">Clearing up System Status Confusion</h3>
+<p class="t-lead" style="margin: 14px 0 0; color: #6b6b6b">What to do when "there's no time for research"</p>
+<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Lean Research</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">UX Design</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Strategy</span>
+</div>
+</div>
+<div class="card-media" style="background: #000000">
+<div class="card-shot">
+<img class="card-img" src="images/system-status-hero-mockup.jpg" alt="The new Enterprise Health page on a laptop, with its job status donut, incident and outage bar, and failed jobs table popping out beside it" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+</div>
+</a>
+<a href="is-isnt-does-doesnt.html" class="card">
+<div class="card-text">
+<h3 class="card-title t-h3" style="margin: 0; color: #000000">Is / Isn’t / Does / Doesn’t</h3>
+<p class="t-lead" style="margin: 14px 0 0; color: #6b6b6b">How to align on requirements when it feels like you’re herding cats</p>
+<div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Workshop Facilitation</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Alignment</span>
+<span class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff">Discovery</span>
+</div>
+</div>
+<div class="card-media" style="background: #ffffff">
+<div class="card-shot">
+<img class="card-img" src="images/iidd-schedules-board.jpg" alt="The Is / Isn’t / Does / Doesn’t workshop board: four quadrants of color-coded sticky notes with thumbs-up votes" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+</div>
+</a>
+</section>
+
+<section id="resume" aria-labelledby="resume-h" style="margin-top: 120px">
+<h2 id="resume-h" class="t-h2" style="margin: 0; color: #000000">Resume</h2>
+<p class="t-lead" style="margin: 12px 0 0; color: #6b6b6b">Resourceful creative with a relentless focus on the user.</p>
+<p class="t-small" style="margin: 16px 0 0"><a class="cv-link" href="https://www.linkedin.com/in/carsonstanch/" style="color: #000000">LinkedIn<span class="t-small" aria-hidden="true"> ↗</span></a></p>
+
+<div class="cv-group">
+<h3 class="cv-label t-h4" style="color: #000000">Experience</h3>
+<div>
+
+<details class="job" open>
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-cdk.svg" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">CDK Global <span class="t-regular">/ UX Designer</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Jun 2021 – Present · Austin, TX</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Collaborate with business, product, and engineering teams to create best-in-class digital experiences in the auto industry. Partner with product teams to define roadmaps and ensure the user is represented in every roadmap. Create data visualizations aligned with user needs and backed by user data and insights.</p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-vincero.png" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">Vincero Collective <span class="t-regular">/ Eyewear Designer</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Aug 2020 – Apr 2021 · Austin, TX</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Audited eyewear production for best practices and inefficient techniques. Designed a flagship women’s eyewear line to be released 2022.</p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-queerbomb.png" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">Queerbomb <span class="t-regular">/ UX Designer</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Jul – Sep 2020 · Austin, TX</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Research, design, and implementation of the first website for Queerbomb, an LGBTQIA+ Pride organization. <a href="queerbomb.html" style="color: #000000; text-decoration: underline">Read the case study</a></p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-marchon.svg" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">Marchon Eyewear <span class="t-regular">/ Industrial Designer</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">May 2016 – Dec 2019 · New York, NY</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Designed entire product lines for Calvin Klein, Nine West, and Cole Haan. Wrote fit recommendations across multiple eyewear types, which were adopted company-wide.</p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-littlebits.png" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">littleBits Electronics <span class="t-regular">/ Inventions Advisor &amp; Researcher</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Oct 2015 – Jan 2016</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Conducted user interviews and synthesized user insights into actionable, data-based written recommendations for the project team. Refined workshops based on user feedback.</p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-nasa.svg" alt=""></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">NASA Johnson Space Center <span class="t-regular">/ Human Factors Intern</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Jun – Aug 2015</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Designed and tested hygienic systems for ergonomics and ease-of-use to streamline waste management systems in the International Space Station.</p>
+</details>
+
+<details class="job">
+<summary>
+<span class="cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-interwoven.png" alt="" style="padding: 0"></span><span><span class="t-lead t-semibold" style="display: block; color: #000000">Interwoven Design Group <span class="t-regular">/ Industrial Designer</span></span><span class="t-small" style="display: block; margin-top: 4px; color: #6b6b6b">Aug – Dec 2014 · Brooklyn, NY</span></span></span>
+<span class="job-chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6L8 10.5 12.5 6"></path></svg></span>
+</summary>
+<p class="job-body t-body" style="color: #6b6b6b">Designed wearable electronic garments. Collaborated with coworkers to create workshops to teach the basics of wearable technology to high school students interested in combining fashion and technology.</p>
+</details>
+
+</div>
+</div>
+
+<div class="cv-group">
+<h3 class="cv-label t-h4" style="color: #000000">Education</h3>
+<div>
+<div class="cv-item cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-pratt.png" alt=""></span><div><p class="t-lead t-semibold" style="margin: 0; color: #000000">Pratt Institute <span class="t-regular">/ BID, Bachelor of Industrial Design</span></p><p class="t-small" style="margin: 4px 0 0; color: #6b6b6b">2011 – 2015</p></div></div>
+<div class="cv-item cv-who"><span class="logo-tile" aria-hidden="true"><img src="images/logo-acc.png" alt=""></span><div><p class="t-lead t-semibold" style="margin: 0; color: #000000">Austin Community College <span class="t-regular">/ UX Design Certification</span></p><p class="t-small" style="margin: 4px 0 0; color: #6b6b6b">2020 – 2021</p></div></div>
+</div>
+</div>
+
+<div class="cv-group cv-last">
+<h3 class="cv-label t-h4" style="color: #000000">Skills</h3>
+<div role="list" aria-label="Skills" style="display: flex; gap: 8px; flex-wrap: wrap; padding: 24px 0">
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">User Experience</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">User Research</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">User Centered Design</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Agile</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Lean UX</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Interaction Design</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Visual Design Fundamentals</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Wireframing</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Prototyping</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Usability Testing</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Qualitative Research</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Quantitative Research</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Accessibility Standards</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Data Synthesis &amp; Analysis</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Personas</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Journey Mapping</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Design Thinking</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Collaboration</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Workshop Facilitation</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Figma</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Adobe Creative Suite</span>
+</div>
+</div>
+</section>
+
+
+</div>
+</div>
+</div>
+<script>
+// On the homepage, the logo scrolls back to the top instead of reloading the page.
+// It also shows the goldfinch speech bubble for a few seconds (homepage only).
+var bubble = document.querySelector('.bird-bubble'), bubbleTimer;
+function hideBubble() { bubble.classList.remove('show'); clearTimeout(bubbleTimer); }
+document.querySelector('.logo').addEventListener('click', function (e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // keep "open in new tab"
+  e.preventDefault();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  hideBubble();
+  void bubble.offsetWidth; // restart the pop-in on repeat clicks
+  bubble.classList.add('show');
+  bubbleTimer = setTimeout(hideBubble, 5000);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideBubble(); });
+document.addEventListener('click', function (e) { if (!e.target.closest('.logo')) hideBubble(); });
+
+// "Projects" and "Resume" buttons: smooth scroll down to their section, landing 24px below the top bar.
+document.querySelectorAll('.scroll-cue').forEach(function (cue) { cue.addEventListener('click', function (e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var target = document.getElementById(cue.getAttribute('href').slice(1));
+  var offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+  // The top bar shrinks by 24px on the way down, which moves the cards up by the same amount
+  var shrink = document.documentElement.classList.contains('scrolled') ? 0 : 24;
+  var top = target.getBoundingClientRect().top + window.scrollY - offset - shrink;
+  window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+}); });
+</script>
+</body>
+</html>

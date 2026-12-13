@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is / Isn’t / Does / Doesn’t — Carson Stanch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#6b6b6b;text-decoration:none}
+a:hover{color:#000}
+p{margin:0}
+@media (max-width: 760px){
+  .two{grid-template-columns:1fr !important}
+  .three{grid-template-columns:1fr !important}
+  .four{grid-template-columns:1fr 1fr !important}
+}
+.logo svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover svg:nth-child(1),.logo:focus-visible svg:nth-child(1){transform:rotate(180deg)}
+.logo:hover svg:nth-child(2),.logo:focus-visible svg:nth-child(2){transform:rotate(90deg)}
+.logo:hover svg:nth-child(3),.logo:focus-visible svg:nth-child(3){transform:rotate(-180deg)}
+.logo svg:nth-child(2){transition-delay:.05s}
+@media (prefers-reduced-motion: reduce){.logo svg{transition:none}}
+</style>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<div style="min-height: 100vh; box-sizing: border-box; padding: 8px; background: #000000; font-family: 'Inter', system-ui, sans-serif; color: #000000">
+<div style="background: #ffffff; border-radius: 20px; min-height: calc(100vh - 16px); box-sizing: border-box; padding: 0 24px 140px">
+
+<header class="topbar" style="position: sticky; top: 8px; z-index: 2; background: #ffffff; max-width: 1250px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 24px 0">
+<a href="index.html" class="logo" aria-label="Back to homepage" style="display: flex; gap: 5px; align-items: center">
+<svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><path d="M31 0C34.866 0 38 3.13401 38 7C38 10.5264 35.3921 13.4414 32 13.9268V22.0723C35.3922 22.5576 38 25.4736 38 29C38 32.866 34.866 36 31 36C27.8291 36 25.1517 33.8913 24.291 31H13.709C12.8483 33.8913 10.1709 36 7 36C3.13401 36 0 32.866 0 29C0 25.4736 2.6078 22.5576 6 22.0723V13.9268C2.60787 13.4414 0 10.5264 0 7C0 3.13401 3.13401 0 7 0C10.1709 0 12.8483 2.10867 13.709 5H24.291C25.1517 2.10867 27.8291 0 31 0ZM22.3887 13.6113C20.2408 11.4634 16.7592 11.4635 14.6113 13.6113C12.4634 15.7592 12.4634 19.2408 14.6113 21.3887C16.7592 23.5365 20.2408 23.5366 22.3887 21.3887L26.2783 17.5L22.3887 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="36" height="36" viewBox="42 0 36 36" aria-hidden="true"><path d="M60.4844 0C63.2458 3.4096e-05 64.844 2.31389 65.4844 5C65.9561 6.97834 67.0145 8.55093 68.29 9.70703L68.5117 9.94336C69.6447 11.1138 71.1437 12.073 73 12.5156C75.6861 13.1561 78 14.7347 78 17.4961V18.4844C78 21.2458 75.6861 22.844 73 23.4844C71.0217 23.956 69.4481 25.0135 68.292 26.2891L68.293 26.29C67.0161 27.4464 65.9564 29.0201 65.4844 31C64.8439 33.6861 63.2653 36 60.5039 36H59.5156C56.7542 36 55.156 33.6861 54.5156 31C54.0436 29.0201 52.9839 27.4464 51.707 26.29C50.551 25.0147 48.9781 23.956 47 23.4844C44.3139 22.8439 42 21.2653 42 18.5039V17.5156C42 14.7542 44.3139 13.156 47 12.5156C48.9799 12.0436 50.5536 10.9839 51.71 9.70703C52.9855 8.55093 54.0439 6.97834 54.5156 5C55.1561 2.31387 56.7347 0 59.4961 0H60.4844ZM63.6094 15.5459C61.662 13.6232 58.5303 13.6232 56.583 15.5459L54 18.0967L56.5605 20.6572C58.5131 22.6097 61.6792 22.6097 63.6318 20.6572L66.1924 18.0967L63.6094 15.5459Z" fill-rule="evenodd" fill="#000"></path></svg>
+<svg width="38" height="36" viewBox="82 0 38 36" aria-hidden="true"><path d="M89 0C85.134 0 82 3.13401 82 7C82 10.5264 84.6079 13.4414 88 13.9268V22.0723C84.6078 22.5576 82 25.4736 82 29C82 32.866 85.134 36 89 36C92.1709 36 94.8483 33.8913 95.709 31H106.291C107.152 33.8913 109.829 36 113 36C116.866 36 120 32.866 120 29C120 25.4736 117.392 22.5576 114 22.0723V13.9268C117.392 13.4414 120 10.5264 120 7C120 3.13401 116.866 0 113 0C109.829 0 107.152 2.10867 106.291 5H95.709C94.8483 2.10867 92.1709 0 89 0ZM97.6113 13.6113C99.7592 11.4634 103.241 11.4635 105.389 13.6113C107.537 15.7592 107.537 19.2408 105.389 21.3887C103.241 23.5365 99.7592 23.5366 97.6113 21.3887L93.7217 17.5L97.6113 13.6113Z" fill-rule="evenodd" fill="#000"></path></svg>
+</a>
+<button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: #000000; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"></path></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"></circle><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></svg>
+</button>
+</header>
+
+<main class="t-body" style="max-width: 828px; margin: 0 auto; padding-top: 60px; color: #6b6b6b">
+
+<a class="t-body" href="index.html" style="display: inline-flex; align-items: center; gap: 10px">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
+Back to Homepage
+</a>
+
+<h1 class="title t-display" style="margin: 28px 0 20px; color: #000000">Is / Isn’t / Does / Doesn’t</h1>
+<div role="list" aria-label="Skills showcased" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px">
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Workshop Facilitation</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Alignment</span>
+<span role="listitem" class="t-tag" style="padding: 5px 14px; border: 1px solid #8a8a8a; border-radius: 999px; background: #ffffff; color: #000000">Discovery</span>
+</div>
+<p class="t-lead" style="max-width: 720px; color: #000000">How to align on requirements when it feels like you’re herding cats.</p>
+<p style="max-width: 720px; margin-top: 12px">A discovery workshop for efficiently creating alignment &amp; consensus when you’ve got lots of <i>opinionated</i> voices in the room.</p>
+
+<div class="three t-body-tight" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px">
+<div><p class="t-label">Duration</p><h4 class="t-lead" style="margin: 4px 0 0; color: #000000">1-hour workshop</h4></div>
+<div><p class="t-label">Year</p><h4 class="t-lead" style="margin: 4px 0 0; color: #000000">2024</h4></div>
+<div><p class="t-label">Role</p><h4 class="t-lead" style="margin: 4px 0 0; color: #000000; max-width: 240px">Co-facilitator, 1 of 2 UX Designers</h4></div>
+</div>
+
+<img src="images/iidd-schedules-board.jpg" alt="The finished Is / Isn’t / Does / Doesn’t board for Schedules reports: four quadrants of color-coded sticky notes, each marked with thumbs-up votes, stars and question marks, plus grey notes added during discussion" style="display: block; margin-top: 84px; width: 100%; height: auto; aspect-ratio: 1892 / 928; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.18)">
+<p class="t-small" style="margin-top: 12px">The finished board from our Schedules reports workshop.</p>
+
+<h2 class="t-h2" style="margin: 72px 0 20px; color: #000000">What is it?</h2>
+<p>Created by Rafael Sabbagh, Is / Isn’t / Does / Doesn’t is a simple, collaborative alignment activity used to come to a consensus around a new feature. The team fills a four-part board with sticky notes:</p>
+
+<div class="two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 28px; border: 1px solid #000000; text-align: center">
+<div style="padding: 28px 20px; border-right: 1px solid #000000; border-bottom: 1px solid #000000"><p class="t-h4" style="color: #000000">IS</p><p class="t-small" style="margin-top: 6px">expected or required attributes</p></div>
+<div style="padding: 28px 20px; border-bottom: 1px solid #000000"><p class="t-h4" style="color: #000000">ISN’T</p><p class="t-small" style="margin-top: 6px">unwanted or not allowed attributes</p></div>
+<div style="padding: 28px 20px; border-right: 1px solid #000000"><p class="t-h4" style="color: #000000">DOES</p><p class="t-small" style="margin-top: 6px">expected or required actions or capabilities</p></div>
+<div style="padding: 28px 20px"><p class="t-h4" style="color: #000000">DOESN’T</p><p class="t-small" style="margin-top: 6px">unwanted or forbidden actions or capabilities</p></div>
+</div>
+
+<div role="list" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px">
+<span role="listitem" class="t-tag" style="padding: 7px 14px; border-radius: 999px; background: #f4f4f4; color: #000000">✓ Takes about 30–60 mins</span>
+<span role="listitem" class="t-tag" style="padding: 7px 14px; border-radius: 999px; background: #f4f4f4; color: #000000">✓ Owned between Product &amp; UX</span>
+<span role="listitem" class="t-tag" style="padding: 7px 14px; border-radius: 999px; background: #f4f4f4; color: #000000">✓ Cross-functional attendees</span>
+<span role="listitem" class="t-tag" style="padding: 7px 14px; border-radius: 999px; background: #f4f4f4; color: #000000">✓ Unnecessary discussions are minimized</span>
+<span role="listitem" class="t-tag" style="padding: 7px 14px; border-radius: 999px; background: #f4f4f4; color: #000000">✓ All voices are heard</span>
+</div>
+
+<h3 class="t-h4" style="margin: 48px 0 12px; color: #000000">When to use it</h3>
+<p>In the discovery phase of a new feature, attribute, page or product, when many parties need to align on the finer details of what will and won’t be included.</p>
+<div class="three t-label" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px">
+<p style="background: #000000; color: #ffffff; border-radius: 6px; padding: 12px 14px"><b class="t-label t-semibold">Discovery</b><br>gathering requirements</p>
+<p style="background: #e6e6e6; color: #000000; border-radius: 6px; padding: 12px 14px"><b class="t-label t-semibold">Design</b><br>ideation to high fidelity</p>
+<p style="background: #e6e6e6; color: #000000; border-radius: 6px; padding: 12px 14px"><b class="t-label t-semibold">Implementation</b><br>ready for handoff</p>
+</div>
+
+<h3 class="t-h4" style="margin: 48px 0 16px; color: #000000">Why it works</h3>
+<div class="three t-body-tight" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<div style="border: 1px solid #000000; padding: 24px"><p class="t-small">Everyone might have a slightly different understanding of what the “thing” is. In a large team, it’s important to uncover and address those differences efficiently.</p></div>
+<div style="border: 1px solid #000000; padding: 24px"><p class="t-small">Everyone’s voice can be heard, not just the loudest in the room.</p></div>
+<div style="border: 1px solid #000000; padding: 24px"><p class="t-small">When the team already agrees on something, there’s no reason to discuss it, so the time goes to the stickier items.</p></div>
+</div>
+
+<h2 class="t-h2" style="margin: 72px 0 24px; color: #000000">How it works</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #000000">
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #d6d6d6"><span class="t-body t-semibold" style="color: #000000">01</span><span><b class="t-body t-medium" style="color: #000000">Decide on a topic.</b> For example: “What is a sandwich?”</span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #d6d6d6"><span class="t-body t-semibold" style="color: #000000">02</span><span><b class="t-body t-medium" style="color: #000000">Make your board</b> in FigJam or on a real whiteboard, with the four quadrants.</span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #d6d6d6"><span class="t-body t-semibold" style="color: #000000">03</span><span><b class="t-body t-medium" style="color: #000000">Give the team 5 minutes</b> to put their sticky notes on the board.</span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #d6d6d6"><span class="t-body t-semibold" style="color: #000000">04</span><span><b class="t-body t-medium" style="color: #000000">Everyone votes on every note:</b> 👍 agree, 👎 disagree, or ❓ unsure.</span></li>
+<li style="display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #d6d6d6"><span class="t-body t-semibold" style="color: #000000">05</span><span><b class="t-body t-medium" style="color: #000000">Discuss only the disagreements,</b> then revise the note until the team reaches consensus.</span></li>
+</ol>
+<p class="t-small" style="margin-top: 20px">You’ll need a whiteboard or digital space like FigJam, sticky notes, a way to mark votes, 5–10 cross-functional teammates (UX, engineering, product, SMEs) and a moderator to time-box discussions.</p>
+
+<figure style="margin: 36px 0 0">
+<img src="images/iidd-vote-process.jpg" alt="Three steps for one sticky note: a note saying “Can tag people in comments” is added to DOES; the team votes two thumbs up and one thumbs down; after discussion it is revised to “should be able to tag people in comments/chat, might not show in the month end” and gets three thumbs up" style="display: block; width: 100%; height: auto; aspect-ratio: 1840 / 760; background: #ffffff">
+<figcaption class="t-small" style="margin-top: 12px">One note’s journey: a split vote led to a short discussion and a sharper requirement everyone agreed on.</figcaption>
+</figure>
+
+<h2 class="t-h2" style="margin: 72px 0 20px; color: #000000">A real example: Schedules reports</h2>
+<p>On the accounting reports team, everyone had a different picture of what “Schedules” were. We ran the workshop to clarify their characteristics, avoid ambiguity and define the boundaries.</p>
+
+<div class="three" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px">
+<div style="background: #f4f4f4; border-radius: 12px; padding: 24px"><p class="t-stat" style="color: #000000">6</p><p class="t-small" style="margin-top: 8px">attendees: product, UX, a dev manager and subject matter experts</p></div>
+<div style="background: #f4f4f4; border-radius: 12px; padding: 24px"><p class="t-stat" style="color: #000000">1 hr</p><p class="t-small" style="margin-top: 8px">from walkthrough to consensus</p></div>
+<div style="background: #f4f4f4; border-radius: 12px; padding: 24px"><p class="t-stat" style="color: #000000">3</p><p class="t-small" style="margin-top: 8px">parts: a product walkthrough of the legacy reports, sticky notes for each quadrant, then vote &amp; discuss</p></div>
+</div>
+
+<h3 class="t-h4" style="margin: 48px 0 16px; color: #000000">Before &amp; after</h3>
+<div class="two t-body-tight" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid #000000">
+<p class="t-label" style="padding: 14px 16px 14px 0; border-bottom: 1px solid #d6d6d6">Before</p>
+<p class="t-label" style="padding: 14px 0 14px 16px; border-bottom: 1px solid #d6d6d6">After</p>
+<p style="padding: 16px 16px 16px 0; border-bottom: 1px solid #d6d6d6">Knowledge based on legacy functionality, not the future vision</p>
+<p style="padding: 16px 0 16px 16px; border-bottom: 1px solid #d6d6d6; color: #000000">Aligned future workflows based on current technology</p>
+<p style="padding: 16px 16px 16px 0; border-bottom: 1px solid #d6d6d6">Lack of transparency into the generated reports</p>
+<p style="padding: 16px 0 16px 16px; border-bottom: 1px solid #d6d6d6; color: #000000">Learned there are various types of schedules (account, aging, etc.)</p>
+<p style="padding: 16px 16px 16px 0; border-bottom: 1px solid #d6d6d6">Thought of schedules only as a month-end process</p>
+<p style="padding: 16px 0 16px 16px; border-bottom: 1px solid #d6d6d6; color: #000000">Learned schedules are used throughout the month</p>
+<p style="padding: 16px 16px 16px 0; border-bottom: 1px solid #d6d6d6">Conflicting feedback on functionality &amp; attributes</p>
+<p style="padding: 16px 0 16px 16px; border-bottom: 1px solid #d6d6d6; color: #000000">Consensus on functionality and attributes</p>
+<p style="padding: 16px 16px 16px 0; border-bottom: 1px solid #d6d6d6">Confused about where comments are made</p>
+<p style="padding: 16px 0 16px 16px; border-bottom: 1px solid #d6d6d6; color: #000000">Understood what comments are attached to in our system</p>
+</div>
+
+<h2 class="t-h2" style="margin: 72px 0 20px; color: #000000">Retrospective</h2>
+<blockquote style="margin: 0; background: #f4f4f4; border-radius: 12px; padding: 24px"><p class="t-body-tight" style="color: #000000">“I loved this activity! I felt like it saved us a lot of time discussing the issues and not the items we all agree upon.”</p><p class="t-label" style="margin-top: 10px">Workshop participant</p></blockquote>
+<ul style="margin: 24px 0 0; padding-left: 22px">
+<li><b class="t-body t-medium" style="color: #000000">Bring in as many roles as possible</b>: SMEs, product, development and more.</li>
+<li><b class="t-body t-medium" style="color: #000000">Run it in person or in FigJam.</b> We liked FigJam’s open sessions.</li>
+<li><b class="t-body t-medium" style="color: #000000">Write a one-pager after the workshop</b> so the decisions travel beyond the room.</li>
+</ul>
+
+</main>
+</div>
+</div>
+</body>
+</html>
