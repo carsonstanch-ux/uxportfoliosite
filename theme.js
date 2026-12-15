@@ -45,6 +45,9 @@
           {
             duration: 650,
             easing: 'cubic-bezier(.4, 0, .2, 1)',
+            // Hold the last frame. Going to light, the dark layer would otherwise snap back
+            // to full size for a frame before the transition ends: the blink.
+            fill: 'forwards',
             pseudoElement: next ? '::view-transition-new(root)' : '::view-transition-old(root)'
           }
         );

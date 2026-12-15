@@ -10,6 +10,16 @@ html.dark .theme-toggle .icon-moon{display:none}
 
 html.dark{color-scheme:dark}
 
+/* Light mode page color: a very light cool grey instead of white.
+   Done here rather than in the inline styles so the dark mode rules below keep matching. */
+html:not(.dark) [style*="background: #ffffff; border-radius: 20px"],
+html:not(.dark) .topbar{background:#f3f5f8 !important}
+html:not(.dark) .topbar{box-shadow:0 -12px 0 #f3f5f8}
+/* Tag chips (Research, UX Design, etc.) take the page color instead of white */
+html:not(.dark) [style*="border-radius: 999px; background: #ffffff"]{background:transparent !important}
+/* Light grey callout boxes would nearly vanish on the grey page, so they turn white */
+html:not(.dark) [style*="background: #f4f4f4"]{background:#ffffff !important}
+
 /* Radial reveal (driven from theme.js via the View Transitions API) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* Going back to light, the dark layer sits on top and shrinks into the button */

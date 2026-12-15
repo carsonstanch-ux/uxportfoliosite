@@ -1,3 +1,9 @@
+/* Size unit: 1px up to a 1440px-wide window. Above that it grows with the window
+   (up to 1.4px at about 2016px), so on big or high-res screens the type, content widths
+   and logo scale up together and the page keeps the proportions it has at 1440. */
+:root { --u: 1px; }
+@media (min-width: 1441px) { :root { --u: min(calc(100vw / 1440), 1.4px); } }
+.logo svg { height: calc(36 * var(--u)); width: auto; }
 /* Fixed viewport frame: an 8px black border with 20px rounded inner corners that stays put while the page scrolls.
    It sits on top of the page and ignores clicks, so content scrolls underneath it. */
 .frame {
@@ -22,6 +28,7 @@
   animation: cue-in .6s ease-out .4s both;
 }
 .scroll-cue svg { width: 16px; height: 16px; animation: cue-bob 1.8s ease-in-out 1.2s infinite; }
+.scroll-cue .cue-icon { animation: none; width: 18px; height: 18px; margin-right: -2px; } /* folder / ID badge icons stay still; only the arrow bobs */
 .scroll-cue:hover, .scroll-cue:focus-visible { background: #000000; color: #ffffff; }
 .scroll-cue:focus-visible { outline: 2px solid #8a8a8a; outline-offset: 3px; }
 html.dark .scroll-cue { border-color: #f2f2f2; color: #f2f2f2; }
